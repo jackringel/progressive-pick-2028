@@ -2,6 +2,8 @@
 
 Which 2028 candidate gives the most expected value for a progressive further left than every mainstream candidate to support, based on how likely a given nominee is to win the presidency and the benefit of each possible nominee's win?
 
+Try it with your own position: [interactive page](https://jackringel.github.io/progressive-pick-2028/)
+
 ![Democratic candidate comparison](results/styled/chart.png)
 
 ## Methodology
