@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who should you support in 2028?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+<style>
+  :root {
+    --ink: #17202e; --muted: #5b6675; --faint: #8a94a3; --rule: #1f2a44; --line: #e3e7ec;
+    --blue: #3b5ba5; --light-blue: #aec3e8; --red: #93281f; --light-red: #e3a597;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink);
+         font-family: Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 800; line-height: 1.08;
+       letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .sub { font-size: 18px; line-height: 1.45; color: var(--muted); margin: 0 0 40px; max-width: 720px; }
+  .hint { font-size: 15px; line-height: 1.5; color: var(--muted); margin: 0 0 20px; }
+  .label { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  section { margin-bottom: 48px; }
+  button { font: inherit; cursor: pointer; }
+  .link { background: none; border: 0; padding: 0; color: var(--blue); font-weight: 600;
+          text-decoration: underline; text-underline-offset: 3px; }
+
+  /* the left-right line */
+  .scale { position: relative; padding: 0 9px; }
+  .ends { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .lane { position: relative; height: 48px; }
+  .dot { position: absolute; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+         border: 2px solid #fff; }
+  .dot.D { background: var(--blue); } .dot.R { background: var(--red); }
+  .dot:hover { z-index: 2; transform: scale(1.3); }
+  .dot:hover::after { content: attr(data-tip); position: absolute; left: 50%; bottom: 16px;
+         transform: translateX(-50%); white-space: nowrap; background: var(--ink); color: #fff;
+         font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 4px; }
+  .lane.below .dot:hover::after { bottom: auto; top: 16px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: calc(100% + 18px);
+         margin: 0 -9px; background: transparent; height: 22px; display: block; }
+  input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--rule); }
+  input[type=range]::-moz-range-track { height: 2px; background: var(--rule); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px;
+         margin-top: -8px; border-radius: 50%; background: var(--ink); border: 3px solid #fff;
+         box-shadow: 0 0 0 1.5px var(--ink); cursor: grab; }
+  input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%;
+         background: var(--ink); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--ink); cursor: grab; }
+  input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  .ticks { position: relative; height: 18px; margin-top: 6px; }
+  .ticks span { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--faint); }
+  .you { font-size: 16px; margin: 18px 0 0; color: var(--muted); }
+  .you strong { font-size: 28px; font-weight: 800; color: var(--ink); margin-right: 6px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .key span { white-space: nowrap; }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+  /* results */
+  .verdict { font-size: 17px; line-height: 1.5; margin: 0 0 20px; }
+  .tabs { display: inline-flex; border: 1.5px solid var(--rule); border-radius: 6px; overflow: hidden; margin-bottom: 18px; }
+  .tabs button { border: 0; background: #fff; color: var(--ink); padding: 8px 16px; font-weight: 600; font-size: 14px; }
+  .tabs button[aria-selected=true] { background: var(--rule); color: #fff; }
+  .legend { display: flex; gap: 22px; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+  .legend i { display: inline-block; width: 13px; height: 13px; vertical-align: -2px; }
+  .legend i + i { margin-right: 7px; }
+  .row { display: grid; grid-template-columns: minmax(170px, 290px) 1fr 110px; gap: 18px;
+         align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .row.head { border-bottom: 2px solid var(--rule); padding: 0 0 8px; }
+  .name strong { display: block; font-size: 16px; font-weight: 800; }
+  .name span { font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+  .bar { position: relative; height: 26px; }
+  .bar div { position: absolute; top: 0; bottom: 0; }
+  .bar .zero { width: 1.5px; background: var(--rule); top: -6px; bottom: -6px; }
+  .bar .dark { display: flex; align-items: center; justify-content: flex-end;
+               color: #fff; font-size: 12px; font-weight: 600; }
+  .bar .dark.labeled { padding: 0 7px; }
+  .bar .dark.neg { justify-content: flex-start; }
+  .num { text-align: right; font-size: 21px; font-weight: 800; }
+  .right { text-align: right; }
+  .note { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin-top: 16px; }
+
+  /* quiz */
+  ol { padding: 0; margin: 0 0 24px; list-style: none; counter-reset: q; }
+  ol li { counter-increment: q; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  ol li p { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+  ol li p::before { content: counter(q) ". "; color: var(--faint); }
+  ol li a { font-size: 12.5px; font-weight: 400; color: var(--faint); margin-left: 6px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 6px; }
+  .choices label { position: relative; }
+  .choices input { position: absolute; opacity: 0; }
+  .choices span { display: inline-block; padding: 6px 11px; border: 1.5px solid var(--line);
+                  border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .choices input:checked + span { border-color: var(--rule); background: var(--rule); color: #fff; }
+  .choices input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .primary { background: var(--rule); color: #fff; border: 0; border-radius: 6px; padding: 11px 18px;
+             font-weight: 600; font-size: 15px; }
+  footer { font-size: 13px; line-height: 1.6; color: var(--faint); border-top: 1px solid var(--line); padding-top: 18px; }
+  footer a { color: var(--muted); }
+  .error { color: var(--red); font-weight: 600; }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr 64px; }
+    .name span { white-space: normal; }
+    .row .bar { grid-column: 1 / -1; grid-row: 2; }
+    .row.head .label:nth-child(2) { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Who should you support in 2028?</h1>
+  <p class="sub">Place yourself on the left-right line and see what each candidate is worth to you,
+    based on how close they are to you and their win odds over the other party.</p>
+
+  <section>
+    <h2>Where do you stand?</h2>
+    <p class="hint">Drag the marker or <button class="link" id="open-quiz">take VoteMatch's quiz</button>
+      to be placed by your answers.</p>
+    <div class="scale">
+      <div class="ends"><span class="label">← Left</span><span class="label">Right →</span></div>
+      <div class="lane" id="lane-D"></div>
+      <input type="range" id="position" min="-100" max="100" step="1" value="-100" aria-label="Your position, left to right">
+      <div class="lane below" id="lane-R"></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div class="key"><span><i style="background:var(--blue)"></i>Democrats</span><span><i style="background:var(--red)"></i>Republicans</span><span>Hover or tap a dot for the name</span></div>
+    <p class="you"><strong id="you-score">+100</strong><span id="you-desc"></span></p>
+  </section>
+
+  <section id="quiz" hidden>
+    <h2>VoteMatch quiz</h2>
+    <p class="hint">The 20 questions OnTheIssues uses to score candidates.</p>
+    <ol id="questions"></ol>
+    <button class="primary" id="place-me">Place me on the line</button>
+    <p class="you" id="quiz-result"></p>
+  </section>
+
+  <section>
+    <h2>Your ranking</h2>
+    <p class="verdict" id="verdict"></p>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-party="D" aria-selected="true">Democrats</button>
+      <button role="tab" data-party="R" aria-selected="false">Republicans</button>
+    </div>
+    <div class="legend"><span><i style="background:var(--blue)"></i><i style="background:var(--red)"></i>Expected gain</span>
+      <span><i style="background:var(--light-blue)"></i><i style="background:var(--light-red)"></i>Gain if they win</span></div>
+    <div class="row head"><span class="label">Candidate</span><span class="label" id="bar-label"></span>
+      <span class="label right">Expected gain</span></div>
+    <div id="rows"></div>
+    <p class="note">Gain is how much closer a candidate is to you than the other party's average likely
+      nominee, in VoteMatch points. Expected gain multiplies that by their chance of winning if nominated. The candidate with the highest expected gain is the one whose nomination is worth the most to you.</p>
+  </section>
+
+  <footer>Prices from <a href="https://ovalodds.com">OvalOdds</a> (Kalshi and Polymarket), <span id="as-of"></span>.
+    Ideology from <a href="https://www.ontheissues.org">OnTheIssues</a> VoteMatch scorecards, with corrections.
+    <a href="https://github.com/jackringel/progressive-pick-2028">Method and code</a>.</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const signed = x => { const r = Math.round(x); return r === 0 ? "0" : (r > 0 ? "+" : "−") + Math.abs(r); };
+const percent = x => Math.round(x * 100) + "%";
+const escape = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const across = score => (100 - score) / 2;  // % from the left edge; +100 (left) sits on the left
+let data, party = "D";
+
+// The model, for a voter at v (same as model.py): utility is minus the distance on the line.
+const utility = (v, score) => -Math.abs(v - score);
+const average = (p, v) => data.candidates.filter(c => c.party === p && c.share != null)
+  .reduce((total, c) => total + c.share * utility(v, c.score), 0);
+function ranking(p, v) {
+  const base = average(p === "D" ? "R" : "D", v);
+  return data.candidates.filter(c => c.party === p && c.win_if_nominated != null).map(c => {
+    const gain = utility(v, c.score) - base, expected = c.win_if_nominated * gain;
+    return { ...c, gain, expected };
+  }).sort((a, b) => b.expected - a.expected);
+}
+
+const voter = () => -Number($("position").value);
+function setVoter(v) { $("position").value = -Math.max(-100, Math.min(100, Math.round(v))); render(); }
+
+function drawLine() {
+  for (const p of ["D", "R"]) {
+    const lane = $("lane-" + p), placed = [], gap = 15 / lane.clientWidth * 100;  // dots closer than 15px stack
+    const people = data.candidates.filter(c => c.party === p).sort((a, b) => b.score - a.score);
+    lane.innerHTML = people.map(c => {
+      const x = across(c.score);
+      let level = 0;
+      while (placed.some(q => q.level === level && Math.abs(q.x - x) < gap)) level++;
+      placed.push({ x, level });
+      const offset = 6 + level * 13;
+      const where = p === "D" ? `bottom:${offset}px` : `top:${offset}px`;
+      return `<span class="dot ${p}" style="left:${x}%;${where}" data-tip="${escape(c.name)} (${signed(c.score)})"></span>`;
+    }).join("");
+  }
+  $("ticks").innerHTML = [100, 50, 0, -50, -100]
+    .map(t => `<span style="left:${across(t)}%">${t === 0 ? "0" : signed(t)}</span>`).join("");
+}
+
+function render() {
+  const v = voter(), scores = data.candidates.map(c => c.score);
+  $("you-score").textContent = signed(v);
+  $("position").setAttribute("aria-valuetext", signed(v));
+  $("you-desc").textContent = v > Math.max(...scores) ? "further left than every candidate"
+    : v < Math.min(...scores) ? "further right than every candidate" : "";
+
+  const dems = ranking("D", v), reps = ranking("R", v);
+  const best = [...dems, ...reps].sort((a, b) => b.expected - a.expected)[0];  // biggest gain over the other party's average
+  const closest = [...dems, ...reps].sort((a, b) => Math.abs(v - a.score) - Math.abs(v - b.score))[0];
+  $("verdict").innerHTML = closest.name === best.name
+    ? `At <b>${signed(v)}</b>, you're closest to <b>${escape(best.name)}</b>, who is also the most valuable candidate to support.`
+    : `At <b>${signed(v)}</b>, you're closest to <b>${escape(closest.name)}</b>, but the most valuable candidate to support is <b>${escape(best.name)}</b>.`;
+
+  const rows = party === "D" ? dems : reps;
+  $("bar-label").textContent = party === "D" ? "Gain over GOP average" : "Gain over Democratic average";
+  const lo = Math.min(0, ...rows.map(c => c.gain)), hi = Math.max(0, ...rows.map(c => c.gain));
+  const x = val => (val - lo) / ((hi - lo) || 1) * 100;
+  const zero = x(0);
+  $("rows").innerHTML = rows.map(c => {
+    const neg = c.gain < 0, dark = neg ? "var(--red)" : "var(--blue)", light = neg ? "var(--light-red)" : "var(--light-blue)";
+    const span = (val, color) => `left:${Math.min(zero, x(val))}%;width:${Math.abs(x(val) - zero)}%;background:${color}`;
+    const label = Math.abs(x(c.expected) - zero) > 10 ? percent(c.win_if_nominated) : "";
+    return `<div class="row">
+      <div class="name"><strong>${escape(c.name)}</strong>
+        <span>VoteMatch ${signed(c.score)} · wins ${percent(c.win_if_nominated)} if nominated</span></div>
+      <div class="bar"><div style="${span(c.gain, light)}"></div>
+        <div class="dark${neg ? " neg" : ""}${label ? " labeled" : ""}" style="${span(c.expected, dark)}">${label}</div>
+        <div class="zero" style="left:${zero}%"></div></div>
+      <div class="num" style="color:${Math.round(c.expected) === 0 ? "var(--ink)" : dark}">${signed(c.expected)}</div></div>`;
+  }).join("");
+}
+
+function drawQuiz() {
+  $("questions").innerHTML = data.questions.map(q => `<li><p>${escape(q.question)}
+      <a href="https://www.ontheissues.org/VoteMatch/q${q.topic}_2024.asp" target="_blank" rel="noopener">explained</a></p>
+    <div class="choices">${Object.keys(data.answers).map(a => `<label><input type="radio" name="q${q.topic}"
+      value="${data.answers[a]}" ${a === "No opinion" ? "checked" : ""}><span>${a}</span></label>`).join("")}</div></li>`).join("");
+}
+
+function placeFromQuiz() {
+  const total = { economic: 0, social: 0 };
+  for (const q of data.questions) {
+    const answer = Number(document.querySelector(`input[name=q${q.topic}]:checked`).value);
+    total[q.scale] += q.support_is_left ? answer : -answer;
+  }
+  setVoter(total.economic + total.social);
+  $("quiz-result").innerHTML = `<strong>${signed(total.economic + total.social)}</strong>economic ${signed(total.economic)},
+    social ${signed(total.social)}`;
+  $("position").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+fetch("data.json").then(r => r.json()).then(json => {
+  data = json;
+  $("as-of").textContent = new Date(data.fetched_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  drawLine(); drawQuiz(); render();
+  $("position").addEventListener("input", render);
+  $("open-quiz").addEventListener("click", () => { $("quiz").hidden = false; $("quiz").scrollIntoView({ behavior: "smooth" }); });
+  $("place-me").addEventListener("click", placeFromQuiz);
+  for (const tab of document.querySelectorAll("[data-party]")) tab.addEventListener("click", () => {
+    party = tab.dataset.party;
+    for (const t of document.querySelectorAll("[data-party]")) t.setAttribute("aria-selected", t === tab);
+    render();
+  });
+}).catch(() => {
+  $("verdict").innerHTML = `<span class="error">Couldn't load data.json. Run <code>python web.py serve</code>
+    and open http://localhost:8000, or view the page on GitHub Pages.</span>`;
+});
+</script>
+</body>
+</html>

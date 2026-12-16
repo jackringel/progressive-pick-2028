@@ -1,0 +1,324 @@
+{
+ "fetched_at": "2026-12-16T11:18:11.714Z",
+ "answers": {
+  "Strongly oppose": -5,
+  "Oppose": -2.5,
+  "No opinion": 0,
+  "Support": 2.5,
+  "Strongly support": 5
+ },
+ "questions": [
+  {
+   "topic": 1,
+   "question": "Abortion is a woman's unrestricted right",
+   "scale": "social",
+   "support_is_left": true
+  },
+  {
+   "topic": 2,
+   "question": "Legally require hiring women & minorities",
+   "scale": "economic",
+   "support_is_left": true
+  },
+  {
+   "topic": 3,
+   "question": "Support transgender and LGBTQ+ rights",
+   "scale": "social",
+   "support_is_left": true
+  },
+  {
+   "topic": 4,
+   "question": "America was founded on Christian values",
+   "scale": "social",
+   "support_is_left": false
+  },
+  {
+   "topic": 5,
+   "question": "Expand ObamaCare",
+   "scale": "economic",
+   "support_is_left": true
+  },
+  {
+   "topic": 6,
+   "question": "Privatize Social Security",
+   "scale": "economic",
+   "support_is_left": false
+  },
+  {
+   "topic": 7,
+   "question": "Vouchers for school choice",
+   "scale": "economic",
+   "support_is_left": false
+  },
+  {
+   "topic": 8,
+   "question": "Businesses have a right to pollute",
+   "scale": "social",
+   "support_is_left": false
+  },
+  {
+   "topic": 9,
+   "question": "Stricter punishment reduces crime",
+   "scale": "social",
+   "support_is_left": false
+  },
+  {
+   "topic": 10,
+   "question": "Absolute right to gun ownership",
+   "scale": "economic",
+   "support_is_left": false
+  },
+  {
+   "topic": 11,
+   "question": "Higher taxes on the wealthy",
+   "scale": "economic",
+   "support_is_left": true
+  },
+  {
+   "topic": 12,
+   "question": "Pathway to citizenship for illegal aliens",
+   "scale": "social",
+   "support_is_left": true
+  },
+  {
+   "topic": 13,
+   "question": "Support & expand free trade",
+   "scale": "economic",
+   "support_is_left": false
+  },
+  {
+   "topic": 14,
+   "question": "Stay away from the UN & Globalism",
+   "scale": "economic",
+   "support_is_left": false
+  },
+  {
+   "topic": 15,
+   "question": "Peace through Strength",
+   "scale": "social",
+   "support_is_left": false
+  },
+  {
+   "topic": 16,
+   "question": "Make voter registration easier",
+   "scale": "social",
+   "support_is_left": true
+  },
+  {
+   "topic": 17,
+   "question": "Stay out of foreign wars",
+   "scale": "social",
+   "support_is_left": true
+  },
+  {
+   "topic": 18,
+   "question": "Prioritize green energy",
+   "scale": "economic",
+   "support_is_left": true
+  },
+  {
+   "topic": 19,
+   "question": "Marijuana is a gateway drug",
+   "scale": "social",
+   "support_is_left": false
+  },
+  {
+   "topic": 20,
+   "question": "Stimulus better than market-led recovery",
+   "scale": "economic",
+   "support_is_left": true
+  }
+ ],
+ "candidates": [
+  {
+   "name": "Abdul El-Sayed",
+   "party": "D",
+   "score": 87.0,
+   "economic": 40.0,
+   "social": 47.0,
+   "win_if_nominated": 0.675,
+   "nomination": null,
+   "share": null
+  },
+  {
+   "name": "Andy Beshear",
+   "party": "D",
+   "score": 35.0,
+   "economic": 22.0,
+   "social": 13.0,
+   "win_if_nominated": 0.5207,
+   "nomination": 0.0427,
+   "share": 0.0554
+  },
+  {
+   "name": "Elissa Slotkin",
+   "party": "D",
+   "score": 63.0,
+   "economic": 31.0,
+   "social": 32.0,
+   "win_if_nominated": 0.4634,
+   "nomination": null,
+   "share": null
+  },
+  {
+   "name": "Gavin Newsom",
+   "party": "D",
+   "score": 70.0,
+   "economic": 26.0,
+   "social": 44.0,
+   "win_if_nominated": 0.6683,
+   "nomination": 0.126,
+   "share": 0.1633
+  },
+  {
+   "name": "J.B. Pritzker",
+   "party": "D",
+   "score": 54.0,
+   "economic": 22.0,
+   "social": 32.0,
+   "win_if_nominated": 0.7785,
+   "nomination": 0.0407,
+   "share": 0.0527
+  },
+  {
+   "name": "Jon Ossoff",
+   "party": "D",
+   "score": 65.0,
+   "economic": 41.0,
+   "social": 24.0,
+   "win_if_nominated": 0.6943,
+   "nomination": 0.2258,
+   "share": 0.2926
+  },
+  {
+   "name": "Josh Shapiro",
+   "party": "D",
+   "score": 42.0,
+   "economic": 22.0,
+   "social": 20.0,
+   "win_if_nominated": 0.6358,
+   "nomination": 0.0551,
+   "share": 0.0714
+  },
+  {
+   "name": "Kamala Harris",
+   "party": "D",
+   "score": 74.0,
+   "economic": 46.0,
+   "social": 28.0,
+   "win_if_nominated": 0.7183,
+   "nomination": 0.0681,
+   "share": 0.0882
+  },
+  {
+   "name": "Mark Kelly",
+   "party": "D",
+   "score": 59.0,
+   "economic": 40.0,
+   "social": 19.0,
+   "win_if_nominated": 0.7787,
+   "nomination": 0.0254,
+   "share": 0.0329
+  },
+  {
+   "name": "Pete Buttigieg",
+   "party": "D",
+   "score": 65.0,
+   "economic": 32.0,
+   "social": 33.0,
+   "win_if_nominated": 0.6244,
+   "nomination": 0.0868,
+   "share": 0.1125
+  },
+  {
+   "name": "Rahm Emanuel",
+   "party": "D",
+   "score": 55.0,
+   "economic": 28.0,
+   "social": 27.0,
+   "win_if_nominated": 0.5319,
+   "nomination": null,
+   "share": null
+  },
+  {
+   "name": "Raphael Warnock",
+   "party": "D",
+   "score": 52.0,
+   "economic": 35.0,
+   "social": 17.0,
+   "win_if_nominated": 0.6164,
+   "nomination": 0.0497,
+   "share": 0.0645
+  },
+  {
+   "name": "Ro Khanna",
+   "party": "D",
+   "score": 74.0,
+   "economic": 32.0,
+   "social": 42.0,
+   "win_if_nominated": 0.5517,
+   "nomination": 0.0264,
+   "share": 0.0342
+  },
+  {
+   "name": "Wes Moore",
+   "party": "D",
+   "score": 56.0,
+   "economic": 28.0,
+   "social": 28.0,
+   "win_if_nominated": 0.5733,
+   "nomination": 0.0249,
+   "share": 0.0322
+  },
+  {
+   "name": "J.D. Vance",
+   "party": "R",
+   "score": -56.0,
+   "economic": -21.0,
+   "social": -35.0,
+   "win_if_nominated": 0.2609,
+   "nomination": 0.332,
+   "share": 0.4247
+  },
+  {
+   "name": "Josh Hawley",
+   "party": "R",
+   "score": -58.0,
+   "economic": -22.0,
+   "social": -36.0,
+   "win_if_nominated": 0.3171,
+   "nomination": 0.0201,
+   "share": 0.0257
+  },
+  {
+   "name": "Marco Rubio",
+   "party": "R",
+   "score": -55.0,
+   "economic": -16.0,
+   "social": -39.0,
+   "win_if_nominated": 0.3849,
+   "nomination": 0.2634,
+   "share": 0.3369
+  },
+  {
+   "name": "Ron DeSantis",
+   "party": "R",
+   "score": -69.0,
+   "economic": -30.0,
+   "social": -39.0,
+   "win_if_nominated": 0.4374,
+   "nomination": 0.1399,
+   "share": 0.1789
+  },
+  {
+   "name": "Ted Cruz",
+   "party": "R",
+   "score": -83.0,
+   "economic": -42.0,
+   "social": -41.0,
+   "win_if_nominated": 0.2453,
+   "nomination": 0.0265,
+   "share": 0.0339
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 Which 2028 candidate gives the most expected value for a progressive further left than every mainstream candidate to support, based on how likely a given nominee is to win the presidency and the benefit of each possible nominee's win?
 
-![Democratic candidate comparison](results/chart.png)
+![Democratic candidate comparison](results/styled/chart.png)
 
 ## Methodology
 
@@ -21,6 +21,7 @@ pip install -r requirements.txt
 python fetch_markets.py   # prices and volumes  -> data/markets.csv, plus a dated copy in data/snapshots/
 python fetch_scores.py    # OnTheIssues scorecards -> data/scorecards.csv
 python report.py          # chart and tables  -> results/
+python stylize.py         # styled images     -> results/styled/
 ```
 
 Re-run `fetch_markets.py` whenever you want fresh prices - OnTheIssues scorecards rarely change so `fetch_scores.py` only needs re-running when adding a candidate/checking for updates
@@ -33,10 +34,24 @@ Re-run `fetch_markets.py` whenever you want fresh prices - OnTheIssues scorecard
 | `fetch_scores.py` | Pulls and parses the OnTheIssues scorecards, including the evidence each rating cites |
 | `model.py` | The calculation |
 | `report.py` | Builds `results/` - the chart, five CSV tables and `tables.md` |
+| `stylize.py` | Takes what's in `results/` and draws styled images of the chart and tables, plus a ranking graphic, in `results/styled/` (uses Inter if installed, otherwise Segoe UI or Arial) |
+| `web.py` | Builds the data for the interactive page, or serves it locally with live prices |
+| `docs/` | The interactive page (`index.html`) and its data (`data.json`) |
 | `config/candidates.csv` | Names as OvalOdds spells them, alternate spellings, scorecard URLs |
 | `config/corrections.csv` | Hand corrections to OnTheIssues ratings |
 | `data/` | Data saved by fetch scripts |
 | `results/` | Result of `report.py` |
+
+## Interactive page
+
+`docs/index.html` lets a reader place themselves on the left/right line, or take the 20-question VoteMatch quiz, and re-ranks every candidate (Democrats and Republicans) for that position.
+
+```
+python web.py serve    # local, with live market prices: http://localhost:8000
+python web.py export   # writes docs/data.json from data/, for the hosted page
+```
+
+To host it, go to the repo's Settings > Pages and deploy from the `main` branch, `/docs` folder. The hosted page uses whatever `docs/data.json` was last pushed, so re-run `fetch_markets.py` and `web.py export` before pushing to refresh it.
 
 ## Changing things
 

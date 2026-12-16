@@ -11,9 +11,9 @@ import pandas as pd
 
 ROOT = Path(__file__).parent
 
-# Republicans below this blended nomination price are left out of the GOP average.
-# 2% is the same floor OvalOdds uses to rank candidates.
-MIN_GOP_NOMINATION = 0.02
+# Candidates below this blended nomination price are left out of their party's average
+# (the GOP average, in the report). 2% is the same floor OvalOdds uses to rank candidates.
+MIN_NOMINATION = 0.02
 
 # Where the person doing the ranking sits, from -100 (right) to +100 (left) in VoteMatch points.
 # 100 means "further left than every candidate", which makes every utility gap equal to the
@@ -52,11 +52,11 @@ def utility(score, voter=DEFAULT_VOTER):
     return -abs(voter - score)
 
 
-def win_if_nominated(markets):
-    """Each Democrat's chance of winning if nominated: presidency price / nomination price,
-    using only exchanges where OvalOdds ranks them. Exchanges are weighted per candidate by
+def win_if_nominated(markets, party="D"):
+    """Each candidate's chance of winning if nominated: presidency price / nomination price,
+    when ranked by OvalOdds. Exchanges are weighted per candidate by
     the thinner of that candidate's two markets there (lifetime volume)."""
-    m = markets[(markets.party == "D") & (markets.ovalodds_status == "ranked")].copy()
+    m = markets[(markets.party == party) & (markets.ovalodds_status == "ranked")].copy()
     m["p"] = m.win_mid / m.nom_mid
     m["volume"] = m[["nom_volume", "win_volume"]].min(axis=1)
     m["weight"] = m.volume / m.groupby("name").volume.transform("sum")
@@ -64,27 +64,27 @@ def win_if_nominated(markets):
     return m, blended
 
 
-def gop_field(markets, scores):
-    """Each Republican's nomination odds, blended across exchanges by that candidate's
-    nomination-market volume, and their share of the GOP average."""
-    m = markets[(markets.party == "R") & markets.nom_mid.notna()].copy()
+def field(markets, scores, party="R"):
+    """Each candidate's nomination odds in one party, blended across exchanges by that
+    candidate's nomination-market volume, and their share of the party's average."""
+    m = markets[(markets.party == party) & markets.nom_mid.notna()].copy()
     m["weight"] = m.nom_volume / m.groupby("name").nom_volume.transform("sum")
-    field = (m.nom_mid * m.weight).groupby(m.name).sum().rename("nomination").reset_index()
-    field = field[field.nomination >= MIN_GOP_NOMINATION].merge(scores, on="name", how="left")
+    odds = (m.nom_mid * m.weight).groupby(m.name).sum().rename("nomination").reset_index()
+    odds = odds[odds.nomination >= MIN_NOMINATION].merge(scores, on="name", how="left")
 
-    unscored = field[field.score.isna()]
+    unscored = odds[odds.score.isna()]
     if len(unscored):
         print(f"note: no scorecard for {', '.join(unscored.name)} "
-              f"({unscored.nomination.sum():.1%} nomination odds), left out of the GOP average")
-    scored = field.score.notna()
-    field.loc[scored, "share"] = field.nomination[scored] / field.nomination[scored].sum()
-    return m, field.sort_values("nomination", ascending=False)
+              f"({unscored.nomination.sum():.1%} nomination odds), left out of the {'GOP' if party == 'R' else 'Democratic'} average")
+    scored = odds.score.notna()
+    odds.loc[scored, "share"] = odds.nomination[scored] / odds.nomination[scored].sum()
+    return m, odds.sort_values("nomination", ascending=False)
 
 
 def rank(markets, scorecards, corrections, voter=DEFAULT_VOTER):
     scores = ideology(apply_corrections(scorecards, corrections))
     by_exchange, p = win_if_nominated(markets)
-    gop_markets, gop = gop_field(markets, scores)
+    gop_markets, gop = field(markets, scores, "R")
     scored = gop.dropna(subset=["share"])
 
     dems = p.join(scores.set_index("name"))
