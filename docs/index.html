@@ -131,9 +131,11 @@
 
   <section id="quiz" hidden>
     <h2>VoteMatch quiz</h2>
-    <p class="hint">The 20 questions OnTheIssues uses to score candidates.</p>
-    <ol id="questions"></ol>
-    <button class="primary" id="place-me">Place me on the line</button>
+    <div id="quiz-body">
+      <p class="hint">The 20 questions OnTheIssues uses to score candidates.</p>
+      <ol id="questions"></ol>
+      <button class="primary" id="place-me">Place me on the line</button>
+    </div>
     <p class="you" id="quiz-result"></p>
   </section>
 
@@ -247,8 +249,17 @@ function placeFromQuiz() {
   }
   setVoter(total.economic + total.social);
   $("quiz-result").innerHTML = `<strong>${signed(total.economic + total.social)}</strong>economic ${signed(total.economic)},
-    social ${signed(total.social)}`;
+    social ${signed(total.social)} · <button class="link" id="edit-quiz">Edit answers</button>`;
+  $("edit-quiz").addEventListener("click", openQuiz);
+  // Fold the questions away (answers are kept) so the ranking sits right under the line.
+  $("quiz-body").hidden = true;
   $("position").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function openQuiz() {
+  $("quiz").hidden = false;
+  $("quiz-body").hidden = false;
+  $("quiz").scrollIntoView({ behavior: "smooth" });
 }
 
 fetch("data.json").then(r => r.json()).then(json => {
@@ -256,7 +267,7 @@ fetch("data.json").then(r => r.json()).then(json => {
   $("as-of").textContent = new Date(data.fetched_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
   drawLine(); drawQuiz(); render();
   $("position").addEventListener("input", render);
-  $("open-quiz").addEventListener("click", () => { $("quiz").hidden = false; $("quiz").scrollIntoView({ behavior: "smooth" }); });
+  $("open-quiz").addEventListener("click", openQuiz);
   $("place-me").addEventListener("click", placeFromQuiz);
   for (const tab of document.querySelectorAll("[data-party]")) tab.addEventListener("click", () => {
     party = tab.dataset.party;
