@@ -51,7 +51,7 @@ python web.py serve    # local, with live market prices: http://localhost:8000
 python web.py export   # writes docs/data.json from data/, for the hosted page
 ```
 
-To host it, go to the repo's Settings > Pages and deploy from the `main` branch, `/docs` folder. The hosted page uses whatever `docs/data.json` was last pushed, so re-run `fetch_markets.py` and `web.py export` before pushing to refresh it.
+The hosted page is published by `.github/workflows/refresh.yml`, which fetches fresh prices and rebuilds `docs/data.json` on every push to `main` and every 4 hours. To set it up, go to the repo's Settings > Pages and set Source to "GitHub Actions".
 
 ## Changing things
 

@@ -1,0 +1,43 @@
+# Publishes the interactive page (docs/) to GitHub Pages with fresh market prices:
+# on every push to main, every 4 hours, and when run by hand from the Actions tab.
+# Nothing is committed back; the repo's data/ and docs/data.json change only when you push them.
+name: Publish page
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */4 * * *"  # UTC; minute 17 because GitHub's servers are busiest on the hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch market prices
+        run: python fetch_markets.py
+        continue-on-error: true  # if a market site is down, publish with the last pushed prices
+      - run: python web.py export
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
