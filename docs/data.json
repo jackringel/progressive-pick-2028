@@ -133,8 +133,8 @@
   {
    "name": "Abdul El-Sayed",
    "party": "D",
-   "score": 87.0,
-   "economic": 40.0,
+   "score": 92.0,
+   "economic": 45.0,
    "social": 47.0,
    "win_if_nominated": 0.675,
    "nomination": null,
@@ -203,9 +203,9 @@
   {
    "name": "Kamala Harris",
    "party": "D",
-   "score": 74.0,
+   "score": 77.0,
    "economic": 46.0,
-   "social": 28.0,
+   "social": 31.0,
    "win_if_nominated": 0.7183,
    "nomination": 0.0681,
    "share": 0.0882
@@ -253,9 +253,9 @@
   {
    "name": "Ro Khanna",
    "party": "D",
-   "score": 74.0,
-   "economic": 32.0,
-   "social": 42.0,
+   "score": 84.0,
+   "economic": 39.0,
+   "social": 45.0,
    "win_if_nominated": 0.5517,
    "nomination": 0.0264,
    "share": 0.0342
@@ -313,8 +313,8 @@
   {
    "name": "Ted Cruz",
    "party": "R",
-   "score": -83.0,
-   "economic": -42.0,
+   "score": -86.0,
+   "economic": -45.0,
    "social": -41.0,
    "win_if_nominated": 0.2453,
    "nomination": 0.0265,
